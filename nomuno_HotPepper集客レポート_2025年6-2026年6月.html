@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<title>nomuno｜HotPepper集客レポート 2025-06〜2026-06</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>:root{--g1:#6a0000;--g2:#c62828;--g3:#e53935;} 
+:root { --bg:#f5f6f8; --card:#fff; --text:#242a31; --muted:#7a8590; --line:#e4e7eb; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px 70px; }
+header.top { background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%); color:#fff; padding:40px 24px; margin-bottom:8px; }
+header.top .inner { max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+header.top .kicker { font-size:12px; letter-spacing:1px; opacity:.85; text-transform:uppercase; }
+header.top h1 { margin:6px 0 14px; font-size:26px; }
+.pill-row { display:flex; gap:10px; flex-wrap:wrap; }
+.pill { background:rgba(255,255,255,0.15); padding:6px 14px; border-radius:20px; font-size:13px; }
+.meta { text-align:right; font-size:13px; opacity:.9; }
+.meta div { margin:2px 0; }
+.section-label { font-size:11.5px; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase; margin-top:44px; }
+h2 { font-size:20px; margin:4px 0 16px; }
+.lead { color:var(--muted); font-size:13.5px; margin-top:-8px; }
+.lm-grid, .insight-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.cpa-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+@media (max-width:800px){ .lm-grid,.cpa-grid,.insight-grid{grid-template-columns:1fr;} }
+.lm-card, .cpa-card, .insight-card { background:var(--card); border-top:5px solid #ccc; border-radius:10px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+.lm-head { display:flex; align-items:center; gap:8px; font-weight:700; font-size:16px; }
+.lm-sub { color:var(--muted); font-size:12px; margin:2px 0 10px; }
+.lm-metric { margin:12px 0; padding-top:10px; border-top:1px dashed var(--line); }
+.lm-metric:first-of-type { border-top:none; padding-top:0; }
+.lm-label { font-size:12px; color:var(--muted); }
+.lm-value { font-size:26px; font-weight:800; }
+.lm-value.small { font-size:16px; font-weight:700; color:var(--text); }
+.lm-value .unit { font-size:14px; margin-left:2px; }
+.lm-delta { font-size:12px; margin-top:2px; }
+.lm-delta.up { color:#1f7a4d; } .lm-delta.down { color:#b1382c; } .lm-delta.flat { color:var(--muted); }
+.hp-metric { background:#f4f7fa; border-radius:8px; padding:10px 12px; border-top:none !important; }
+.vs { font-size:12px; color:var(--muted); font-weight:400; }
+.hp-note { font-size:10.5px; color:var(--muted); margin-top:4px; }
+.metric-note { font-size:12px; color:var(--muted); background:#f4f7fa; border-radius:8px; padding:12px 14px; margin-top:12px; line-height:1.7; }
+.metric-note b { color:var(--text); }
+.chart-card { background:var(--card); border-radius:10px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06); margin-bottom:20px; }
+.chart-card h3 { margin:0 0 4px; font-size:15px; }
+.chart-card .cap { font-size:12px; color:var(--muted); margin-bottom:10px; }
+.chart-wrap { height:280px; }
+.chart-wrap.tall { height:340px; }
+.cpa-head { display:flex; align-items:center; gap:8px; font-weight:700; }
+.cpa-big { font-size:28px; font-weight:800; margin:10px 0 2px; }
+.cpa-sub { font-size:12.5px; color:var(--muted); }
+.badge { display:inline-block; font-size:12.5px; font-weight:700; padding:4px 12px; border-radius:20px; }
+.badge-green { background:#e4f3e9; color:#1f7a4d; }
+.badge-yellow { background:#fdf3d8; color:#93720c; }
+.badge-red { background:#fdeeee; color:#b1382c; }
+.badge-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0; }
+.cpa-mini { font-size:12px; color:var(--muted); }
+.insight-head { font-weight:700; font-size:15px; margin-bottom:6px; }
+.insight-card p { font-size:13.5px; margin:8px 0 0; }
+.overall-box { background:#1c2530; color:#e6e9ee; border-radius:10px; padding:24px 26px; margin-top:24px; font-size:13.5px; }
+.overall-box .ttl { font-weight:700; margin-bottom:8px; }
+.def-box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-top:16px; font-size:12.5px; color:var(--text); }
+.def-box .ttl { font-weight:700; margin-bottom:8px; font-size:13.5px; }
+.def-box ul { margin:6px 0 0; padding-left:18px; }
+.def-box li { margin:4px 0; }
+footer { text-align:center; color:var(--muted); font-size:11.5px; margin-top:50px; }
+</style>
+</head><body>
+<header class="top"><div class="inner">
+  <div>
+    <div class="kicker">HotPepper Performance Report</div>
+    <h1>nomuno　HotPepper 集客レポート</h1>
+    <div class="pill-row"><span class='pill'>🏮 赤坂店</span><span class='pill'>🌳 二子玉川店</span></div>
+  </div>
+  <div class="meta">
+    <div>集計期間</div>
+    <div style="font-size:15px;font-weight:700;">2025年6月 〜 2026年6月</div>
+    <div>対象店舗：2店舗</div>
+    <div>作成日：2026年7月12日</div>
+  </div>
+</div></header>
+<div class="wrap">
+
+  <div class="section-label">Latest Month</div>
+  <h2>直近月（2026/06）サマリー</h2>
+  <div class="lm-grid">
+    
+    <div class="lm-card" style="border-top-color:#c62828">
+      <div class="lm-head"><span class="lm-icon">🏮</span><span class="lm-name">赤坂店</span></div>
+      <div class="lm-sub">掲載歴あり</div>
+      <div class="lm-metric">
+        <div class="lm-label">PV（総合）</div>
+        <div class="lm-value" style="color:#c62828">1,672</div>
+        <div class="lm-delta up">▲ +12.4% 前月比</div>
+      </div>
+      <div class="lm-metric">
+        <div class="lm-label">予約人数（ネット予約）</div>
+        <div class="lm-value" style="color:#c62828">46<span class="unit">人</span></div>
+        <div class="lm-delta down">▼ -27.0% 前月比</div>
+      </div>
+      <div class="lm-metric">
+        <div class="lm-label">CV率（予約人数÷PV）</div>
+        <div class="lm-value" style="color:#c62828">2.8%</div>
+        <div class="lm-delta down">▼ -1.4%pt 前月比</div>
+      </div>
+      <div class="lm-metric hp-metric">
+        <div class="lm-label">【HotPepper独自】自店CVRのエリア平均比（直近月・PCのみ）</div>
+        <div class="lm-value small">8.15% <span class="vs">vs エリア平均 11.88%</span></div>
+        <div class="hp-note">※上のCV率とは分母・分子が異なる別指標です（下記※参照）</div>
+      </div>
+    </div>
+    <div class="lm-card" style="border-top-color:#2e7d32">
+      <div class="lm-head"><span class="lm-icon">🌳</span><span class="lm-name">二子玉川店</span></div>
+      <div class="lm-sub">データ開始：2026/01〜（ネット予約プラン開始）</div>
+      <div class="lm-metric">
+        <div class="lm-label">PV（総合）</div>
+        <div class="lm-value" style="color:#2e7d32">954</div>
+        <div class="lm-delta up">▲ +76.7% 前月比</div>
+      </div>
+      <div class="lm-metric">
+        <div class="lm-label">予約人数（ネット予約）</div>
+        <div class="lm-value" style="color:#2e7d32">34<span class="unit">人</span></div>
+        <div class="lm-delta up">▲ +142.9% 前月比</div>
+      </div>
+      <div class="lm-metric">
+        <div class="lm-label">CV率（予約人数÷PV）</div>
+        <div class="lm-value" style="color:#2e7d32">3.6%</div>
+        <div class="lm-delta up">▲ +1.0%pt 前月比</div>
+      </div>
+      <div class="lm-metric hp-metric">
+        <div class="lm-label">【HotPepper独自】自店CVRのエリア平均比（直近月・PCのみ）</div>
+        <div class="lm-value small">6.40% <span class="vs">vs エリア平均 11.43%</span></div>
+        <div class="hp-note">※上のCV率とは分母・分子が異なる別指標です（下記※参照）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Trend Charts</div>
+  <h2>月次推移チャート</h2>
+  <p class="lead">nomuno EXPRESSは今回の分析対象から除外しています。二子玉川店はネット予約プランの開始が2026年1月前後のため、それ以前は参考値としてご覧ください。</p>
+  <div class="chart-card">
+    <h3>① PV ＆ 予約人数推移（2軸）</h3>
+    <div class="cap">実線＝PV（総合、左軸）／破線＝予約人数（右軸）</div>
+    <div class="chart-wrap tall"><canvas id="chart_pvcv"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>② 自店CVR × エリア平均比較【HotPepper独自】</h3>
+    <div class="cap">実線＝自店CVR（地図クーポン/店舗TOP、PCのみ）／点線＝同エリア×同ジャンル平均CVR（同条件） ｜ 同じ分母・分子・デバイスで揃えた比較のため、上回っていれば「露出を増やせば伸びる」、下回っていれば「ページの魅力向上が先」の判断材料になります</div>
+    <div class="chart-wrap"><canvas id="chart_cvr"></canvas></div>
+    <div class="metric-note">
+      <strong>※ 直近月サマリーの「CV率（予約人数÷PV）」との違い：</strong>
+      あちらはPC＋SP合算の総PVに対する最終的な予約転換率（ファネル最終地点）で、ベンチマークが存在しない自店単独の実績値です。
+      このグラフの自店CVR・エリア平均CVRはPCの店舗TOPページ→地図クーポンページの中間指標で、同一の計算方法で競合平均と比較できるため、ボトルネック診断（A：露出不足／B：魅力不足）に使用しています。
+    </div>
+  </div>
+
+  <div class="section-label">CPA Analysis</div>
+  <h2>CPA（1新規客あたり獲得コスト）月次推移 ＋ 月別売上</h2>
+  <p class="lead">CPA ＝（固定掲載料＋変動費〈予約手数料〉の実際の請求額）÷ 実来店新規客数（CSV実績） ｜ 点線＝目標CPA（客単価×(1-F率30%)×30%）／棒＝月別売上（右軸、CSV実績）</p>
+  <div class="chart-card">
+    <h3>赤坂店 × 二子玉川店　CPA × 月別売上（店舗横断）</h3>
+    <div class="cap">棒＝月別売上（右軸）／実線＝CPA実績（左軸）／点線＝目標CPA（左軸）</div>
+    <div class="chart-wrap tall"><canvas id="chart_cpa_combined"></canvas></div>
+  </div>
+  <div class="metric-note"><strong>※ 目標CPAの算出方法：</strong>客単価（CSV実績の月次値。データがない月はヒアリング値で代替） × （1 − F率〈フード原価率。両店とも30%で統一〉） × 30%。<br><strong>※ 固定費について：</strong>赤坂店1万円/月（BPPプラスプラン）、二子玉川店0円（無料プラン）。実際の請求額（変動費＝予約手数料実績）を加算してCPAを算出しています。</div>
+  <div class="cpa-grid">
+    
+    <div class="cpa-card" style="border-top-color:#c62828">
+      <div class="cpa-head"><span>🏮</span>赤坂店</div>
+      <div class="cpa-big" style="color:#c62828">37.0円</div>
+      <div class="cpa-sub">目標CPA比 5.1%（目標CPA723円｜F率30%）</div>
+      <div class="cpa-sub">固定費10,000円/月＋変動費（予約手数料実績）</div>
+      <span class="badge badge-green" style="margin-top:8px;display:inline-block;">🟢 CPA良好・投資余地大</span>
+    </div>
+    <div class="cpa-card" style="border-top-color:#2e7d32">
+      <div class="cpa-head"><span>🌳</span>二子玉川店</div>
+      <div class="cpa-big" style="color:#2e7d32">2.9円</div>
+      <div class="cpa-sub">目標CPA比 0.4%（目標CPA771円｜F率30%）</div>
+      <div class="cpa-sub">固定費0円/月（無料掲載）＋変動費（予約手数料実績）</div>
+      <span class="badge badge-green" style="margin-top:8px;display:inline-block;">🟢 CPA極めて良好・投資余地大</span>
+    </div>
+  </div>
+
+  <div class="section-label">Priority Matrix</div>
+  <h2>PV × CV率 優先度マトリクス（期間平均）</h2>
+  <p class="lead">バブルサイズ＝月平均PV規模｜X軸＝期間平均CV率（予約件数÷PV,%）｜Y軸＝月平均CV件数（予約件数）</p>
+  <div class="chart-card"><div class="chart-wrap tall"><canvas id="chart_matrix"></canvas></div></div>
+
+  <div class="section-label">Insights</div>
+  <h2>総評・店舗別所見</h2>
+  <div class="insight-grid">
+    
+    <div class="insight-card" style="border-top-color:#c62828">
+      <div class="insight-head"><span>🏮</span> 赤坂店</div>
+      <div class="badge-row">
+        <span class="badge badge-green">🟢 CPA良好・投資余地大</span>
+        <span class="cpa-mini">CPA 37.0円｜目標CPA 723.4円（F率30%）</span>
+      </div>
+      <p>固定費1万円/月（BPPプラスプラン）＋変動費（予約手数料実績）を実来店新規客数で割ったCPAは平均37.0円、直近3ヶ月も36.1円で安定。目標CPA（客単価×(1-F率30%)×30%で算出、723.4円）の5%程度に収まっており、十分な投資余力があります。月間350〜540人規模の新規来店を月1.3〜1.9万円の広告費で獲得できている状態で、プランアップによる露出拡大を検討する価値があります。</p>
+    </div>
+    <div class="insight-card" style="border-top-color:#2e7d32">
+      <div class="insight-head"><span>🌳</span> 二子玉川店</div>
+      <div class="badge-row">
+        <span class="badge badge-green">🟢 CPA極めて良好・投資余地大</span>
+        <span class="cpa-mini">CPA 2.9円｜目標CPA 770.8円（F率30%）</span>
+      </div>
+      <p>固定掲載料が0円（無料プラン）のため、コストは予約手数料の実績のみ。CPAは平均2.9円、直近3ヶ月も5.2円と、目標CPAの1%未満というほぼコストゼロに近い水準で新規客を獲得できています。ただし2026年1月以降のネット予約データのみで、それ以前はアクセスレポート側もデータがありません（無料プランでの掲載開始が2026年1月前後とみられます）。現状は投資余地が非常に大きく、有料プランへのアップグレードを積極的に検討できる店舗です。</p>
+    </div>
+  </div>
+  <div class="overall-box">
+    <div class="ttl">📋 nomuno 全体総評</div>
+    <div>nomuno全体では、赤坂店・二子玉川店ともにF率30%ベース（客単価×(1-F率)×30%）の目標CPAに対して実績CPAが1割以下という非常に高い広告効率を実現しています。特に二子玉川店は無料プランでの掲載にもかかわらず新規来店が発生しており、CPAはほぼゼロに近い水準です。両店ともCPAに大きな余力があることから、プランアップ（掲載プラン増額・有料化）による露出拡大は、目標CPAの範囲内で十分に採算が取れる可能性が高く、積極的に検討する価値があります。なお売上分析CSVは2025年10月分以降のデータのみで、二子玉川店はアクセスレポート・請求明細ともに2025年12月分以前はデータが存在しない（無料プランでの本格運用開始前とみられる）ため、それ以前の月は新CPAを算出していません。</div>
+  </div>
+
+  <div class="def-box">
+    <div class="ttl">📖 「客数」に関する3つの指標について</div>
+    このレポートでは目的の異なる3種類の「客数」を使い分けています。混同を避けるため、以下に整理します。
+    <ul>
+      <li><b>予約人数</b>（アクセスレポート由来）：ネット予約ページ経由の予約人数の合計。直近月サマリーの「CV率（予約人数÷PV）」で使用。</li>
+      <li><b>予約件数</b>（アクセスレポート由来）：ネット予約の件数（組数に近い）。Priority Matrix（PV×CV率）で使用。</li>
+      <li><b>実来店新規客数</b>（売上分析CSV由来）：実際に来店・チェックインが確認された新規客の人数。CPA計算の分母に使用。</li>
+    </ul>
+    売上分析CSVは2025年10月分以降のデータのみで、二子玉川店はアクセスレポート・請求明細ともに2025年12月分以前はデータが存在しないため、それ以前の月は新CPA・目標CPA対比の算出対象外としています。
+  </div>
+
+  <footer>データソース：ホットペッパーグルメ店舗管理画面（アクセスレポート・請求明細）／売上分析CSV｜分析期間：2025年6月〜2026年6月（実データは2025年7月〜2026年6月）｜作成日：2026年7月12日｜客単価（CSVなし月）・固定費・F率はヒアリングによる提供値</footer>
+</div>
+<script>
+    new Chart(document.getElementById('chart_pvcv'), {
+      type:'line',
+      data: { labels:["2025/07", "2025/08", "2025/09", "2025/10", "2025/11", "2025/12", "2026/01", "2026/02", "2026/03", "2026/04", "2026/05", "2026/06"], datasets:[{"type": "line", "label": "赤坂店 PV", "data": [1211.0, 763.0, 1272.0, 1278.0, 1105.0, 808.0, 1444.0, 1197.0, 966.0, 1343.0, 1488.0, 1672.0], "yAxisID": "y", "borderColor": "#c62828", "backgroundColor": "#c62828", "tension": 0.3, "spanGaps": true}, {"type": "line", "label": "赤坂店 予約人数", "data": [74.0, 31.0, 48.0, 42.0, 77.0, 38.0, 86.0, 55.0, 32.0, 69.0, 63.0, 46.0], "yAxisID": "y1", "borderColor": "#c62828", "backgroundColor": "#c62828", "tension": 0.3, "spanGaps": true, "borderDash": [5, 4]}, {"type": "line", "label": "二子玉川店 PV", "data": [null, null, null, null, null, null, 334.0, 301.0, 293.0, 367.0, 540.0, 954.0], "yAxisID": "y", "borderColor": "#2e7d32", "backgroundColor": "#2e7d32", "tension": 0.3, "spanGaps": true}, {"type": "line", "label": "二子玉川店 予約人数", "data": [null, null, null, null, null, null, 17.0, 8.0, 12.0, 15.0, 14.0, 34.0], "yAxisID": "y1", "borderColor": "#2e7d32", "backgroundColor": "#2e7d32", "tension": 0.3, "spanGaps": true, "borderDash": [5, 4]}] },
+      options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+        scales:{ y:{position:'left',title:{display:true,text:'PV'}}, y1:{position:'right',title:{display:true,text:'予約人数(人)'},grid:{drawOnChartArea:false}} },
+        plugins:{legend:{position:'bottom'}} }
+    });
+    new Chart(document.getElementById('chart_cvr'), {
+      type:'line',
+      data: { labels:["2025/07", "2025/08", "2025/09", "2025/10", "2025/11", "2025/12", "2026/01", "2026/02", "2026/03", "2026/04", "2026/05", "2026/06"], datasets:[{"label": "赤坂店 自店CVR", "data": [4.78, 3.39, 6.94, 5.15, 6.88, 7.43, 6.95, 5.86, 6.31, 8.85, 10.31, 8.15], "borderColor": "#c62828", "backgroundColor": "#c62828", "tension": 0.3, "spanGaps": true}, {"label": "赤坂店 エリア平均CVR", "data": [3.82, 5.86, 6.87, 5.56, 6.87, 10.73, 7.35, 8.08, 5.63, 9.61, 9.5, 11.88], "borderColor": "#c62828", "borderDash": [6, 4], "borderWidth": 2, "backgroundColor": "#c62828", "tension": 0.3, "spanGaps": true, "pointRadius": 0}, {"label": "二子玉川店 自店CVR", "data": [null, null, null, null, null, null, 9.77, 12.05, 5.0, 9.09, 8.65, 6.4], "borderColor": "#2e7d32", "backgroundColor": "#2e7d32", "tension": 0.3, "spanGaps": true}, {"label": "二子玉川店 エリア平均CVR", "data": [null, null, null, null, null, null, 9.69, 6.93, 2.78, 7.42, 6.93, 11.43], "borderColor": "#2e7d32", "borderDash": [6, 4], "borderWidth": 2, "backgroundColor": "#2e7d32", "tension": 0.3, "spanGaps": true, "pointRadius": 0}] },
+      options: { responsive:true, maintainAspectRatio:false,
+        scales:{ y:{title:{display:true,text:'CVR(地図クーポン/店舗TOP) %'} } },
+        plugins:{legend:{position:'bottom'}} }
+    });
+    new Chart(document.getElementById('chart_cpa_combined'), {
+      data: { labels:["2025/07", "2025/08", "2025/09", "2025/10", "2025/11", "2025/12", "2026/01", "2026/02", "2026/03", "2026/04", "2026/05", "2026/06"], datasets:[{"type": "bar", "label": "赤坂店 月別売上", "data": [null, null, null, 5077570.0, 4764950.0, 5178100.0, 4511890.0, 4325510.0, 5170490.0, 5689280.0, 5281755.0, 4954560.0], "yAxisID": "y1", "backgroundColor": "#c6282822", "borderColor": "#c6282855", "borderWidth": 1, "order": 3}, {"type": "line", "label": "赤坂店 CPA実績", "data": [null, null, null, 36.5, 42.7, 35.7, 45.2, 29.9, 34.4, 30.3, 42.5, 35.6], "yAxisID": "y", "borderColor": "#c62828", "backgroundColor": "#c62828", "tension": 0.3, "spanGaps": true, "order": 1}, {"type": "line", "label": "赤坂店 目標CPA", "data": [840.0, 840.0, 840.0, 686.7, 680.6, 673.7, 653.1, 671.4, 709.6, 696.1, 697.2, 692.8], "yAxisID": "y", "borderColor": "#c62828", "borderDash": [3, 3], "borderWidth": 1, "pointRadius": 0, "backgroundColor": "#c62828", "order": 2}, {"type": "bar", "label": "二子玉川店 月別売上", "data": [null, null, null, 1764600.0, 2117590.0, 2184350.0, 1808375.0, 1565600.0, 2236700.0, 2064300.0, 2272050.0, 1372050.0], "yAxisID": "y1", "backgroundColor": "#2e7d3222", "borderColor": "#2e7d3255", "borderWidth": 1, "order": 3}, {"type": "line", "label": "二子玉川店 CPA実績", "data": [null, null, null, 0.0, 0.0, 1.3, 3.3, 1.6, 4.4, 5.0, 5.4, 5.1], "yAxisID": "y", "borderColor": "#2e7d32", "backgroundColor": "#2e7d32", "tension": 0.3, "spanGaps": true, "order": 1}, {"type": "line", "label": "二子玉川店 目標CPA", "data": [840.0, 840.0, 840.0, 716.7, 810.0, 785.4, 744.7, 714.6, 761.2, 752.6, 718.6, 725.8], "yAxisID": "y", "borderColor": "#2e7d32", "borderDash": [3, 3], "borderWidth": 1, "pointRadius": 0, "backgroundColor": "#2e7d32", "order": 2}] },
+      options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+        scales:{ y:{position:'left', title:{display:true,text:'CPA(円/人)'}, beginAtZero:true}, y1:{position:'right', title:{display:true,text:'売上(円)'}, grid:{drawOnChartArea:false}, beginAtZero:true} },
+        plugins:{legend:{position:'bottom'}} }
+    });
+    new Chart(document.getElementById('chart_matrix'), {
+      type:'bubble',
+      data: { datasets:[{"label": "赤坂店", "data": [{"x": 1.49, "y": 17.8, "r": 30.3}], "backgroundColor": "#c6282888", "borderColor": "#c62828"}, {"label": "二子玉川店", "data": [{"x": 1.25, "y": 5.5, "r": 11.6}], "backgroundColor": "#2e7d3288", "borderColor": "#2e7d32"}] },
+      options: { responsive:true, maintainAspectRatio:false,
+        scales:{ x:{title:{display:true,text:'期間平均CV率(予約件数÷PV) %'}}, y:{title:{display:true,text:'月平均CV件数(件)'}} },
+        plugins:{legend:{position:'bottom'}} }
+    });
+</script>
+</body></html>
